@@ -322,11 +322,27 @@
   const cookieCount = $('#cookie-count');
   if (cookieCount) cookieCount.textContent = document.cookie ? document.cookie.split(';').length : 0;
 
+  /* ── Copy code blocks ──────────────────────────────────────── */
+  $$('.code__copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.closest('.code') && btn.closest('.code').querySelector('code');
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code.innerText);
+        btn.textContent = 'copied';
+      } catch (_) {
+        btn.textContent = 'press ⌘c';
+      }
+      setTimeout(() => { btn.textContent = 'copy'; }, 1800);
+    });
+  });
+
   /* ── Terminal ──────────────────────────────────────────────── */
   const out = $('#term-out'), form = $('#term-form'), input = $('#term-input');
   const LINKS = {
     esamz: 'https://esamz.info', reallearn: 'https://reallearn-info.vercel.app', pi: 'https://science-project-pi.vercel.app',
     gati: 'https://gati-rho.vercel.app', color: 'https://fit-the-color-info.vercel.app',
+    solace: 'https://huggingface.co/proman007/Solace-2B', solacecode: 'https://github.com/alakmar344/Solace-2B',
     github: 'https://github.com/alakmar344', linkedin: 'https://www.linkedin.com/in/alakmar-teenwala-054067393', instagram: 'https://instagram.com/its_alakmar7',
   };
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -336,6 +352,7 @@
   const CMDS = {
     help: () => `<span class="hi">available commands</span>
   whoami        who is behind the telescope
+  solace         my flagship model — Solace-2B
   projects      satellites in orbit
   gems          open-source repositories
   books         volumes in print
@@ -343,7 +360,7 @@
   moon          tonight's lunar phase
   observe       point the telescope at the moon
   privacy       what this site collects (spoiler: nothing)
-  open [name]   esamz · reallearn · pi · gati · color · github · linkedin
+  open [name]   solace · solacecode · esamz · reallearn · pi · gati · color · github · linkedin
   contact       ways to reach me
   sudo hire-me  you know you want to
   clear         wipe the screen`,
@@ -351,22 +368,30 @@
 AI Architect · Full-Stack Developer · Author
 Builds heart-first, privacy-first intelligence. 0 bytes retained.
 <span class="dim">"I'm just getting started."</span>`,
+    solace: () => `<span class="hi">Solace-2B</span> <span class="dim">— commercial-safe, long-context conversational companion</span>
+<span class="hi">◆</span>  base        Qwen/Qwen3.5-2B → ${a(LINKS.solacecode, 'Qwen3_5ForCausalLM')} · 1.88B text params · ~3.76 GB bfloat16
+<span class="hi">◆</span>  stages      SFT ${a(LINKS.solacecode, '2.1706 → 1.2101')} · DPO ${a(LINKS.solacecode, '0.7517 → 0.0610')} (pref_acc 100%) · polish ${a(LINKS.solacecode, '1.2079 → 1.0587')}
+<span class="hi">◆</span>  context     262,144 native · 24,576-token rolling memory · max_new_tokens 768
+<span class="hi">◆</span>  licence     Apache-2.0 weights + data · ESConv removed · runs on one T4
+<span class="hi">◆</span>  built to    no checklists, no clichés, no false 988s, no missed ones
+<span class="dim">weights</span> ${a(LINKS.solace, 'huggingface.co/proman007/Solace-2B')} · <span class="dim">code</span> ${a(LINKS.solacecode, 'github.com/alakmar344/Solace-2B')}`,
     projects: () => [['RealLearn AI', 'reallearn', 'question → mastery, 63 languages'], ['π — Pi', 'pi', 'atoms & molecules at 60fps'], ['गति — Gati', 'gati', 'hyperlocal mobility, voice intent'], ['Fit The Color', 'color', 'OKLCH distance + WCAG AAA'], ['eSAMz AI', 'esamz', '<span class="warn">[deprecated]</span> signal lost']]
       .map(([n, k, d], i) => `<span class="hi">0${i + 1}</span>  ${a(LINKS[k], n.padEnd(14))} <span class="dim">${d}</span>`).join('\n'),
-    gems: () => `<span class="hi">◆ 90</span>  youAI-2B          2B-param transformer from raw tensor math
+    gems: () => `<span class="hi">◆ 94</span>  Solace-2B        1.88B conversational companion, Apache-2.0
+<span class="hi">◆ 90</span>  youAI-2B          2B-param transformer from raw tensor math
 <span class="hi">◆ 87</span>  gati              14k lines TS, bilingual voice routing
-<span class="hi">◆ 82</span>  vinecraft         infinite voxel world in the browser
-<span class="hi">◆ 82</span>  science-project   60fps chemistry renderer
 <span class="hi">◆ 86</span>  breeze-framework  one-file reactive framework, zero deps
 <span class="hi">◆ 84</span>  not-a-thing       Nothing OS–style Android launcher
+<span class="hi">◆ 82</span>  vinecraft         infinite voxel world in the browser
+<span class="hi">◆ 82</span>  science-project   60fps chemistry renderer
 <span class="hi">◆ 81</span>  esamz.a           consent as an API, Next.js PWA
-${a(LINKS.github, '→ all 43 repos')}`,
+${a(LINKS.github, '→ all 46 repos')}`,
     books: () => `📘 ${a('https://www.amazon.com/dp/B0GX2N6WTT', 'The AI Mastery Handbook')} <span class="dim">— bestseller</span>
 📗 ${a('https://www.amazon.com/dp/B0GY1F3573', '30 Days Mastering Claude Code')} <span class="dim">— new release</span>`,
     stack: () => `<span class="hi">lang</span>   Rust · TypeScript · Vanilla JS · GLSL
 <span class="hi">web</span>    Next.js · Three.js · WebGL · Canvas
-<span class="hi">ai</span>     Sarvam 105b · Groq · Gemini · Whisper · on-device LLMs
-<span class="hi">ml</span>     RoPE · GQA · SwiGLU · LoRA · DPO`,
+<span class="hi">ai</span>     Sarvam 105b · Groq · Gemini · Whisper · Qwen3.5-2B
+<span class="hi">ml</span>     RoPE · GQA · SwiGLU · LoRA · DPO · chunked CE`,
     moon: () => { const p = moonApi.phase; return `🌙 ${phaseName(p)} — ${Math.round(illum(p) * 100)}% illuminated, day ${(p * SYNODIC).toFixed(1)} of ${SYNODIC.toFixed(2)}
 <span class="dim">computed locally from a 2000-01-06 new-moon epoch. no API calls.</span>`; },
     privacy: () => `cookies set .......... <span class="ok">${document.cookie ? document.cookie.split(';').length : 0}</span>
