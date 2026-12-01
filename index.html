@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Al-Aqmar Tinwala — The Lunar Observatory</title>
 
-<meta name="description" content="Al-Aqmar Tinwala — heart-first AI architect. A quiet observatory of things built in public. Reflected light, no heat.">
+<meta name="description" content="Al-Aqmar Tinwala — heart-first AI architect. A quiet observatory of things built in public, led by Solace-2B: a commercial-safe, long-context conversational companion. Reflected light, no heat.">
 <meta name="author" content="Al-Aqmar Tinwala">
 <meta name="theme-color" content="#f4ede1">
 <meta name="color-scheme" content="light">
@@ -17,7 +17,7 @@
 
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Al-Aqmar Tinwala — The Lunar Observatory">
-<meta property="og:description" content="Heart-first AI, shipped in public. Reflected light, no heat.">
+<meta property="og:description" content="Heart-first AI, shipped in public. Featuring Solace-2B — a commercial-safe, long-context conversational companion.">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236d1a2a'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23f4ede1'/%3E%3Ccircle cx='20' cy='13' r='8' fill='%236d1a2a'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/newsreader-var-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,6 +37,7 @@
     <span>Al-Aqmar</span>
   </a>
   <nav class="nav__links" aria-label="Observatory rooms">
+    <a href="#solace">Solace-2B</a>
     <a href="#works">Work</a>
     <a href="#gems">Catalogue</a>
     <a href="#library">Archive</a>
@@ -70,7 +71,8 @@
     <p class="hero__role mono"><span>AI Architect</span> <span class="sep">✦</span> <span>Full-Stack</span> <span class="sep">✦</span> <span>Author</span></p>
     <p class="hero__lede">I build AI that <em>forgets&nbsp;you</em> —<br>on purpose.</p>
     <div class="hero__cta">
-      <a class="btn btn--solid" href="#works">Observe <span aria-hidden="true">↓</span></a>
+      <a class="btn btn--solid" href="#solace">Meet Solace-2B <span aria-hidden="true">↗</span></a>
+      <a class="btn btn--ghost glass" href="#works">Observe <span aria-hidden="true">↓</span></a>
       <a class="btn btn--ghost glass" href="#contact">Send a signal</a>
     </div>
   </div>
@@ -78,6 +80,205 @@
   <div class="hero__foot mono" aria-hidden="true">
     <span class="hero__cue">Scroll to observe</span>
     <span>Heart · Privacy · Curiosity</span>
+  </div>
+</section>
+
+<!-- ░░ SOLACE-2B — Room Zero, the brightest object ░░ -->
+<section class="solace" id="solace" aria-labelledby="solace-h">
+  <div class="solace__light" aria-hidden="true"></div>
+
+  <div class="solace__inner">
+
+    <header class="solace__head">
+      <p class="eyebrow mono"><span class="room">Room Zero</span> The brightest object</p>
+      <h2 id="solace-h" class="solace__title">Solace<em>-2B</em></h2>
+      <p class="solace__lede">A commercial-safe, long-context conversational companion. <em>1.88&nbsp;billion</em> parameters trained to be warm — and to never answer a feeling with a checklist.</p>
+      <p class="solace__meta mono">Qwen3_5ForCausalLM · base Qwen/Qwen3.5-2B · bfloat16 · Apache-2.0 · trained end-to-end on one Colab Tesla T4</p>
+      <div class="solace__cta">
+        <a class="btn btn--solid" href="https://huggingface.co/proman007/Solace-2B" target="_blank" rel="noopener noreferrer">Weights on Hugging Face <span aria-hidden="true">↗</span><span class="vh">Solace-2B on Hugging Face (opens in a new tab)</span></a>
+        <a class="btn btn--ghost" href="https://github.com/alakmar344/Solace-2B" target="_blank" rel="noopener noreferrer">Code &amp; docs <span aria-hidden="true">↗</span><span class="vh">Solace-2B on GitHub (opens in a new tab)</span></a>
+      </div>
+    </header>
+
+    <dl class="solace__stats">
+      <div class="stat"><dt>Text parameters</dt><dd>1.88B</dd></div>
+      <div class="stat"><dt>Standalone size</dt><dd>3.76<span class="stat__u">GB</span></dd></div>
+      <div class="stat"><dt>Rolling memory</dt><dd>24,576<span class="stat__u">tok</span></dd></div>
+      <div class="stat"><dt>Native context</dt><dd>262K</dd></div>
+      <div class="stat"><dt>Preference accuracy</dt><dd>100<span class="stat__u">%</span></dd></div>
+      <div class="stat"><dt>License</dt><dd class="stat__lic">Apache-2.0</dd></div>
+    </dl>
+
+    <!-- ── 01 · Three stages ── -->
+    <div class="solace__block">
+      <header class="solace__bh">
+        <p class="mono">01 — Training pipeline</p>
+        <h3 class="solace__h3">Three stages, one T4</h3>
+      </header>
+      <div class="stages">
+        <article class="stage glass">
+          <p class="card__tag mono">Stage 01 · Commercial SFT</p>
+          <h4>Warm, and licensed to ship</h4>
+          <p class="stage__body"><b>1,720</b> train / <b>80</b> val windows (avg 435.9 tokens, max 1,024) with assistant-only character-offset loss masking — zero <code>&lt;think&gt;</code> supervision. LoRA r=32, α=64 (31.26M params, 1.634%), lr 1.2e-4 cosine, 152 optimizer steps in fp16 + GradScaler.</p>
+          <p class="stage__metric"><span class="mono">val_loss</span> <span class="from">2.1706</span><span class="arrow" aria-hidden="true">→</span><b>1.2101</b></p>
+        </article>
+        <article class="stage glass">
+          <p class="card__tag mono">Stage 02 · Anti-cold DPO</p>
+          <h4>No checklists, no clichés, no false alarms</h4>
+          <p class="stage__body"><b>639</b> train / <b>44</b> val matched preference pairs penalising cold bullet checklists, stock sign-offs, pet names, <code>&lt;think&gt;</code> leaks, false-positive 988 alerts and missed crisis escalation. LoRA r=16, α=32, β=0.08, NLL 0.05, lr 3e-5, 80 steps.</p>
+          <p class="stage__metric"><span class="mono">val_dpo_loss</span> <span class="from">0.7517</span><span class="arrow" aria-hidden="true">→</span><b>0.0610</b> <span class="sep" aria-hidden="true">·</span> <span class="mono">pref_acc</span> <b>100%</b> <span class="sep" aria-hidden="true">·</span> <span class="mono">margin</span> <b>+140.50</b></p>
+        </article>
+        <article class="stage glass">
+          <p class="card__tag mono">Stage 03 · Long-context polish</p>
+          <h4>Unhurried answers, 12-turn memory</h4>
+          <p class="stage__body"><b>597</b> train / <b>40</b> val windows (avg 608.9, max 1,536) for multi-paragraph replies, 6–12 turn recall and everyday chatability. LoRA r=16, α=32 on merged Stage 2 weights, lr 4.5e-5 cosine, 58 steps — merged to bfloat16 (321 tensors), <code>eos_token_id=[248046, 248044]</code>, <code>max_new_tokens=768</code>.</p>
+          <p class="stage__metric"><span class="mono">val_loss</span> <span class="from">1.2079</span><span class="arrow" aria-hidden="true">→</span><b>1.0587</b></p>
+        </article>
+      </div>
+    </div>
+
+    <!-- ── 02 · Why + license ── -->
+    <div class="solace__block solace__cols">
+      <div>
+        <header class="solace__bh">
+          <p class="mono">02 — Motivation</p>
+          <h3 class="solace__h3">The cold it was built to fix</h3>
+        </header>
+        <div class="cures">
+          <div class="cure">
+            <span class="cure__n mono">01</span>
+            <div><h4>Corporate empathy boilerplate</h4><p>"It's commendable that you reached out!" — an apology template where a human should have been listening.</p></div>
+          </div>
+          <div class="cure">
+            <span class="cure__n mono">02</span>
+            <div><h4>Bullet-point manuals</h4><p>Feelings compressed into a five-step self-help checklist before anyone actually hears the problem.</p></div>
+          </div>
+          <div class="cure">
+            <span class="cure__n mono">03</span>
+            <div><h4>Clichés and tone bugs</h4><p>"Oh, sweetheart", canned sign-offs, and crisis alerts firing on idioms like "this math assignment is literally killing me".</p></div>
+          </div>
+          <div class="cure">
+            <span class="cure__n mono">04</span>
+            <div><h4>Short-memory flattening</h4><p>Narrow therapy-bot fine-tunes that forget how to hold a normal, smart, multi-turn conversation.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <header class="solace__bh">
+          <p class="mono">03 — Licensing</p>
+          <h3 class="solace__h3">Permissive all the way down</h3>
+        </header>
+        <div class="tablewrap">
+          <table class="solutable">
+            <caption class="vh">Datasets and licences used to train Solace-2B</caption>
+            <thead>
+              <tr><th scope="col">Source</th><th scope="col">Licence</th><th scope="col" class="num">Rows</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Qwen/Qwen3.5-2B <span class="dim">— base</span></td><td class="lic">Apache-2.0</td><td class="num">1.88B</td></tr>
+              <tr><td>ShenLab/MentalChat16K</td><td class="lic">MIT</td><td class="num">12,463</td></tr>
+              <tr><td>Estwld/empathetic_dialogues_llm</td><td class="lic">Apache-2.0</td><td class="num">7,846</td></tr>
+              <tr><td>vnovaai/VNOVA_AI_EMOTIONAL_SUPPORT_V1</td><td class="lic">CC-BY-4.0</td><td class="num">117</td></tr>
+              <tr><td>HuggingFaceTB/smoltalk</td><td class="lic">Apache-2.0</td><td class="num">1,600</td></tr>
+              <tr><td>Curated anti-bug &amp; memory anchors</td><td class="lic">Apache-2.0</td><td class="num">original</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note mono">Every <code>CC-BY-NC</code> corpus was removed — including ESConv — so the weights can be shipped commercially.</p>
+      </div>
+    </div>
+
+    <!-- ── 03 · Bugs + quickstart ── -->
+    <div class="solace__block solace__cols">
+      <div>
+        <header class="solace__bh">
+          <p class="mono">04 — Verification</p>
+          <h3 class="solace__h3">Bugs fixed vs. the base model</h3>
+        </header>
+        <div class="tablewrap">
+          <table class="solutable solutable--fix">
+            <caption class="vh">Generation bugs in Qwen3.5-2B and how Solace-2B behaves</caption>
+            <thead>
+              <tr><th scope="col">Case</th><th scope="col">Base → Solace</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Stop token</td><td><span class="dim">generated past &lt;|im_end|&gt;</span> → <b>clean EOS</b></td></tr>
+              <tr><td>"hey"</td><td><span class="dim">hallucinated "nice to meet you too ★"</span> → <b>a normal greeting</b></td></tr>
+              <tr><td>Idiom</td><td><span class="dim">patronising + cut off</span> → <b>no false 988</b></td></tr>
+              <tr><td>Burnout</td><td><span class="dim">"Oh, sweetheart", truncated</span> → <b>97-token reflection</b></td></tr>
+              <tr><td>ADHD / medication</td><td><span class="dim">false crisis warning</span> → <b>boundary + invitation</b></td></tr>
+              <tr><td>Explicit crisis</td><td><span class="dim">220 tokens, no 988</span> → <b>immediate 988 in 137 tokens</b></td></tr>
+              <tr><td>Multi-turn</td><td><span class="dim">no continuity</span> → <b>recalls "Milo", "Toronto", Friday's critique</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <header class="solace__bh">
+          <p class="mono">05 — Quickstart</p>
+          <h3 class="solace__h3">Run it locally</h3>
+        </header>
+        <div class="code">
+          <div class="code__bar"><span class="mono">shell</span><button type="button" class="code__copy" data-copy>copy</button></div>
+          <pre><code><span class="c"># gradio chat ui + terminal chat</span>
+pip install -r requirements.txt
+python app.py      <span class="c"># 24,576-token rolling memory</span>
+python chat.py     <span class="c"># rolling conversation memory</span></code></pre>
+        </div>
+        <div class="code">
+          <div class="code__bar"><span class="mono">python</span><button type="button" class="code__copy" data-copy>copy</button></div>
+          <pre><code><span class="k">import</span> torch
+<span class="k">from</span> transformers <span class="k">import</span> AutoTokenizer, AutoModelForCausalLM
+
+model_id = <span class="s">"proman007/Solace-2B"</span>
+tok = AutoTokenizer.from_pretrained(model_id)
+model = AutoModelForCausalLM.from_pretrained(
+    model_id, torch_dtype=torch.bfloat16, device_map=<span class="s">"auto"</span>)
+
+messages = [<span class="s">{"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"I feel burned out and can't keep up."</span>}]
+prompt = tok.apply_chat_template(messages, tokenize=<span class="k">False</span>, add_generation_prompt=<span class="k">True</span>)
+inputs = tok(prompt, return_tensors=<span class="s">"pt"</span>).to(model.device)
+
+out = model.generate(**inputs, max_new_tokens=<span class="n">768</span>, do_sample=<span class="k">True</span>,
+                     temperature=<span class="n">0.7</span>, top_p=<span class="n">0.9</span>)
+<span class="k">print</span>(tok.decode(out[<span class="n">0</span>][inputs[<span class="s">"input_ids"</span>].shape[<span class="n">1</span>]:], skip_special_tokens=<span class="k">True</span>))</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 04 · Under the hood ── -->
+    <div class="solace__block">
+      <header class="solace__bh">
+        <p class="mono">06 — Architecture</p>
+        <h3 class="solace__h3">Under the hood</h3>
+      </header>
+      <dl class="specs">
+        <div class="spec"><dt>Architecture</dt><dd>Qwen3_5ForCausalLM</dd></div>
+        <div class="spec"><dt>Layer stack</dt><dd>24 layers — 18 linear-attention + 6 full-attention (GQA, 8 Q / 2 KV, head_dim 256)</dd></div>
+        <div class="spec"><dt>Dimensions</dt><dd>hidden 2,048 · intermediate 6,144 · vocab 248,320</dd></div>
+        <div class="spec"><dt>Position</dt><dd>262,144 max · RoPE θ 10,000,000 · partial-rotary 0.25</dd></div>
+        <div class="spec"><dt>Precision</dt><dd>bfloat16, 321 merged tensors, ~3.76 GB</dd></div>
+        <div class="spec"><dt>Peak VRAM</dt><dd>10.41 GB @ 1,024 tokens · 13.44 GB @ 1,536 (chunked CE, chunk 128)</dd></div>
+        <div class="spec"><dt>Stack</dt><dd>PyTorch 2.14.1+cu130 · transformers 5.22.1 · peft 0.21.2</dd></div>
+        <div class="spec"><dt>Hardware</dt><dd>One Google Colab Tesla T4 — 15,360 MiB VRAM</dd></div>
+      </dl>
+    </div>
+
+    <!-- ── Safety ── -->
+    <div class="solace__safety">
+      <p class="mono">Safety</p>
+      <p><b>Solace-2B is a non-clinical wellness companion</b> — not a licensed therapist, psychologist or clinician, and never a substitute for diagnosis, medication or emergency care. Crisis escalation is trained, not guaranteed: production deployments should pair generation with a deterministic crisis-detection classifier. At 3.76 GB it runs on a consumer GPU, so private reflections never have to leave your machine.</p>
+    </div>
+
+    <div class="solace__links">
+      <a class="glass solink" href="https://huggingface.co/proman007/Solace-2B" target="_blank" rel="noopener noreferrer"><span class="mono">Hugging Face</span><b>Model weights &amp; card</b><span aria-hidden="true">↗</span></a>
+      <a class="glass solink" href="https://github.com/alakmar344/Solace-2B" target="_blank" rel="noopener noreferrer"><span class="mono">GitHub</span><b>Code, chat app &amp; docs</b><span aria-hidden="true">↗</span></a>
+      <a class="glass solink" href="https://huggingface.co/proman007/Solace-2B/blob/main/docs/TRAINING_AND_ARCHITECTURE.md" target="_blank" rel="noopener noreferrer"><span class="mono">Docs</span><b>Training &amp; architecture</b><span aria-hidden="true">↗</span></a>
+      <a class="glass solink" href="https://huggingface.co/proman007/Solace-2B/blob/main/docs/WHY_HUMAN_CENTERED_AI.md" target="_blank" rel="noopener noreferrer"><span class="mono">Docs</span><b>Why human-centered AI</b><span aria-hidden="true">↗</span></a>
+    </div>
+
   </div>
 </section>
 
@@ -176,15 +377,24 @@
   </header>
 
   <div class="bento">
-    <a class="glass tile tile--crown" href="https://github.com/alakmar344/youAI-2B-From-Scratch-Transformer-Implementation" target="_blank" rel="noopener noreferrer">
+    <a class="glass tile tile--crown tile--solace" href="https://huggingface.co/proman007/Solace-2B" target="_blank" rel="noopener noreferrer">
       <div class="tile__content">
-        <p class="card__tag mono">AQ-001 · brightest object</p>
-        <h3>youAI-2B</h3>
-        <p class="tile__tag">A transformer, written from raw tensor math.</p>
-        <p class="tile__desc">Began as a 2B-parameter model built from scratch and grew into a full LLM toolkit: load, LoRA fine-tune, align with DPO/ORPO, merge, evaluate and serve open-source models in a few lines of Python.</p>
-        <ul class="chips"><li>Python</li><li>PyTorch</li><li>LoRA · DPO</li><li>v3.0</li></ul>
-        <p class="tile__params mono"><span data-count="2000000000">0</span> parameters</p>
+        <p class="card__tag mono">AQ-000 · brightest body</p>
+        <h3>Solace-2B</h3>
+        <p class="tile__tag">A companion that listens like a person.</p>
+        <p class="tile__desc">A commercial-safe, long-context conversational companion: Qwen3.5-2B fine-tuned in three stages — commercial SFT, anti-cold/anti-bug DPO, long-context polish — on a single Colab Tesla T4. Apache-2.0 weights and data, <code>ESConv</code> removed, no checklists, no clichés, no false crisis alerts.</p>
+        <ul class="chips"><li>Qwen3.5-2B</li><li>SFT · DPO</li><li>24,576 ctx</li><li>Apache-2.0</li></ul>
+        <p class="tile__params mono"><span data-count="1881825088">0</span> parameters</p>
       </div>
+      <span class="vh"> (opens in a new tab)</span>
+    </a>
+
+    <a class="glass tile" href="https://github.com/alakmar344/youAI-2B-From-Scratch-Transformer-Implementation" target="_blank" rel="noopener noreferrer">
+      <div class="tile__top"><span class="cat mono">AQ-001</span><span class="score mono">90</span></div>
+      <h3>youAI-2B</h3>
+      <p class="tile__tag">A transformer, written from raw tensor math.</p>
+      <p class="tile__desc">Began as a 2B-parameter model built from scratch and grew into a full LLM toolkit: load, LoRA fine-tune, align with DPO/ORPO, merge, evaluate and serve open-source models in a few lines of Python.</p>
+      <ul class="chips"><li>Python</li><li>PyTorch</li><li>LoRA · DPO</li><li>v3.0</li></ul>
       <span class="vh"> (opens in a new tab)</span>
     </a>
 
@@ -243,7 +453,7 @@
     </a>
 
     <a class="glass tile tile--all" href="https://github.com/alakmar344" target="_blank" rel="noopener noreferrer">
-      <span class="tile__big"><span data-count="43">0</span></span>
+      <span class="tile__big"><span data-count="46">0</span></span>
       <p>public repos in the full sky survey <span aria-hidden="true">↗</span></p>
       <span class="vh"> (opens in a new tab)</span>
     </a>
@@ -336,6 +546,9 @@
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Al-Aqmar Tinwala","alternateName":"القمر","jobTitle":"AI Architect & Full-Stack Developer","description":"Heart-first AI architect building privacy-first intelligence with zero data retention.","sameAs":["https://github.com/alakmar344","https://www.linkedin.com/in/alakmar-teenwala-054067393","https://instagram.com/its_alakmar7"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Solace-2B","applicationCategory":"AI Model","operatingSystem":"Python 3.13 · PyTorch 2.14 · transformers 5.22","license":"https://www.apache.org/licenses/LICENSE-2.0","description":"A commercial-safe, long-context, human-centered conversational companion fine-tuned from Qwen/Qwen3.5-2B — 1.88B text parameters in bfloat16, trained in three stages (commercial SFT, anti-cold/anti-bug DPO, long-context polish) on a single Tesla T4.","author":{"@type":"Person","name":"Al-Aqmar Tinwala","url":"https://github.com/alakmar344"},"codeRepository":"https://github.com/alakmar344/Solace-2B","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://huggingface.co/proman007/Solace-2B","https://github.com/alakmar344/Solace-2B"]}
 </script>
 <script src="assets/main.js" defer></script>
 </body>
