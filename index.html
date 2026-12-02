@@ -21,7 +21,7 @@
   <meta property="og:title" content="Al-Aqmar Tinwala — AI Engineer & Full-Stack Developer" />
   <meta property="og:description" content="Builder of Solace-2B, a commercial-safe conversational language model, plus a small shelf of shipped products and two books." />
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237a2233'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23f7f3ea'/%3E%3Ccircle cx='20' cy='13' r='8' fill='%237a2233'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23611726'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23f7f3ea'/%3E%3Ccircle cx='20' cy='13' r='8' fill='%23611726'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -49,28 +49,32 @@
     :root, [data-theme="day"] {
       --bg: #f7f3ea;
       --bg-elev: #ffffff;
-      --ink: #1a1613;
-      --ink-soft: #55493f;
+      --ink: #19140f;
+      --ink-soft: #52453b;
       --ink-muted: #8a7d70;
-      --accent: #7a2233;
+      --accent: #611726;
       --accent-ink: #fbf3e7;
-      --accent-soft: rgba(122, 34, 51, 0.08);
-      --line: rgba(26, 21, 19, 0.12);
-      --line-strong: rgba(26, 21, 19, 0.26);
-      --shadow: 0 10px 28px -14px rgba(30, 20, 15, 0.18);
+      --accent-soft: rgba(97, 23, 38, 0.08);
+      --gold: #8a6a2e;
+      --gold-soft: rgba(138, 106, 46, 0.12);
+      --line: rgba(25, 20, 15, 0.13);
+      --line-strong: rgba(25, 20, 15, 0.28);
+      --shadow: 0 16px 36px -18px rgba(30, 18, 12, 0.24);
     }
     [data-theme="night"] {
-      --bg: #100f13;
-      --bg-elev: #19181d;
-      --ink: #f1ece2;
+      --bg: #0d0c10;
+      --bg-elev: #17151b;
+      --ink: #f2ece0;
       --ink-soft: #b9b1a4;
-      --ink-muted: #837b70;
-      --accent: #e38a9a;
+      --ink-muted: #847c70;
+      --accent: #e0637c;
       --accent-ink: #1a1012;
-      --accent-soft: rgba(227, 138, 154, 0.12);
-      --line: rgba(241, 236, 226, 0.12);
-      --line-strong: rgba(241, 236, 226, 0.26);
-      --shadow: 0 10px 28px -14px rgba(0, 0, 0, 0.55);
+      --accent-soft: rgba(224, 99, 124, 0.14);
+      --gold: #d8ad6c;
+      --gold-soft: rgba(216, 173, 108, 0.14);
+      --line: rgba(242, 236, 224, 0.12);
+      --line-strong: rgba(242, 236, 224, 0.26);
+      --shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.65);
     }
 
     html {
@@ -91,24 +95,38 @@
     .text-soft { color: var(--ink-soft); }
     .text-muted { color: var(--ink-muted); }
     .text-accent { color: var(--accent); }
+    .text-gold { color: var(--gold); }
     .bg-elev { background-color: var(--bg-elev); }
     .bg-accent { background-color: var(--accent); }
     .border-line { border-color: var(--line); }
+
+    .rule-gold {
+      display: block;
+      width: 2.75rem;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
 
     .card {
       background: var(--bg-elev);
       border: 1px solid var(--line);
       box-shadow: var(--shadow);
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--line-strong);
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.22);
     }
 
     .pill {
       border: 1px solid var(--line);
       color: var(--ink-muted);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .card:hover .pill {
+      border-color: var(--gold-soft);
+      color: var(--gold);
     }
 
     /* Reveal-on-scroll */
@@ -133,9 +151,9 @@
   </style>
 </head>
 
-<body class="selection:bg-[#7a2233] selection:text-[#fbf3e7]">
+<body class="selection:bg-[#611726] selection:text-[#fbf3e7]">
 
-  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#7a2233] focus:text-white focus:font-mono focus:text-xs">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#611726] focus:text-white focus:font-mono focus:text-xs">
     Skip to content
   </a>
 
@@ -211,7 +229,7 @@
           </div>
           <div>
             <dt class="font-mono text-[10px] uppercase tracking-widest text-muted">Shipped products</dt>
-            <dd class="mt-1 font-serif text-2xl text-ink">6</dd>
+            <dd class="mt-1 font-serif text-2xl text-ink">5</dd>
           </div>
           <div>
             <dt class="font-mono text-[10px] uppercase tracking-widest text-muted">Books published</dt>
@@ -229,9 +247,10 @@
     <section id="model" class="px-5 sm:px-6 py-16 sm:py-20 border-t border-line">
       <div class="max-w-5xl mx-auto">
         <div class="reveal card rounded-3xl p-6 sm:p-10">
-          <p class="font-mono text-xs uppercase tracking-[0.14em] text-accent">Flagship model</p>
+          <p class="font-mono text-xs uppercase tracking-[0.14em] text-gold">Flagship model</p>
+          <span class="rule-gold mt-3"></span>
 
-          <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
+          <div class="mt-4 flex flex-wrap items-end justify-between gap-4">
             <h2 class="font-serif text-4xl sm:text-5xl text-ink">Solace<em class="italic text-accent font-normal">-2B</em></h2>
             <div class="flex flex-wrap gap-2.5">
               <a href="https://huggingface.co/proman007/Solace-2B" target="_blank" rel="noopener noreferrer"
@@ -270,15 +289,15 @@
 
           <div class="mt-8 pt-6 border-t border-line grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div class="p-4 rounded-2xl border border-line">
-              <span class="font-mono text-[11px] text-accent">01 · Commercial SFT</span>
+              <span class="font-mono text-[11px] text-gold">01 · Commercial SFT</span>
               <p class="mt-1.5 text-sm text-soft leading-relaxed">Licensed data only, trained to drop the corporate-empathy boilerplate.</p>
             </div>
             <div class="p-4 rounded-2xl border border-line">
-              <span class="font-mono text-[11px] text-accent">02 · Anti-cold DPO</span>
+              <span class="font-mono text-[11px] text-gold">02 · Anti-cold DPO</span>
               <p class="mt-1.5 text-sm text-soft leading-relaxed">Preference-tuned against clichés, bullet-point checklists, and false crisis alerts.</p>
             </div>
             <div class="p-4 rounded-2xl border border-line">
-              <span class="font-mono text-[11px] text-accent">03 · Long-context polish</span>
+              <span class="font-mono text-[11px] text-gold">03 · Long-context polish</span>
               <p class="mt-1.5 text-sm text-soft leading-relaxed">Multi-turn memory to 24,576 tokens, for conversations that don't forget mid-sentence.</p>
             </div>
           </div>
@@ -296,22 +315,22 @@
         <div class="reveal mb-8">
           <p class="font-mono text-xs uppercase tracking-[0.14em] text-muted">Selected work</p>
           <h2 class="mt-2 font-serif text-4xl sm:text-5xl text-ink">Projects</h2>
-          <p class="mt-3 text-base text-soft max-w-2xl">A short shelf of the ones worth your time — live products and open-source tools, each built and shipped solo.</p>
+          <span class="rule-gold mt-4 mb-3"></span>
+          <p class="mt-1 text-base text-soft max-w-2xl">Five, on the shelf — each built and shipped solo. Everything else lives on GitHub.</p>
         </div>
 
         <div class="reveal grid grid-cols-1 sm:grid-cols-2 gap-5">
 
-          <a href="https://github.com/alakmar344/youAI-2B-From-Scratch-Transformer-Implementation" target="_blank" rel="noopener noreferrer"
+          <a href="https://reallearn-info.vercel.app" target="_blank" rel="noopener noreferrer"
             class="card rounded-2xl p-6 flex flex-col justify-between">
             <div>
-              <h3 class="font-serif text-2xl text-ink">youAI-2B</h3>
-              <p class="mt-1.5 text-sm font-medium text-ink">A transformer, built from raw tensor math.</p>
-              <p class="mt-2 text-sm text-soft leading-relaxed">Grew from a from-scratch 2B-parameter model into a toolkit to load, LoRA fine-tune, align with DPO/ORPO, merge, and serve open models.</p>
+              <h3 class="font-serif text-2xl text-ink">RealLearn AI</h3>
+              <p class="mt-1.5 text-sm font-medium text-ink">One question, followed all the way to mastery.</p>
+              <p class="mt-2 text-sm text-soft leading-relaxed">A grounded explanation, a quiz gate, then on-device spaced repetition — in 63 languages, local-first.</p>
             </div>
             <ul class="mt-5 flex flex-wrap gap-1.5 font-mono text-[10px] text-muted">
-              <li class="pill px-2.5 py-1 rounded-full">Python</li>
-              <li class="pill px-2.5 py-1 rounded-full">PyTorch</li>
-              <li class="pill px-2.5 py-1 rounded-full">LoRA · DPO</li>
+              <li class="pill px-2.5 py-1 rounded-full">63 languages</li>
+              <li class="pill px-2.5 py-1 rounded-full">Local-first</li>
             </ul>
           </a>
 
@@ -329,55 +348,43 @@
             </ul>
           </a>
 
-          <a href="https://reallearn-info.vercel.app" target="_blank" rel="noopener noreferrer"
+          <a href="https://github.com/alakmar344/youAI-2B-From-Scratch-Transformer-Implementation" target="_blank" rel="noopener noreferrer"
             class="card rounded-2xl p-6 flex flex-col justify-between">
             <div>
-              <h3 class="font-serif text-2xl text-ink">RealLearn AI</h3>
-              <p class="mt-1.5 text-sm font-medium text-ink">One question, followed all the way to mastery.</p>
-              <p class="mt-2 text-sm text-soft leading-relaxed">A grounded explanation, a quiz gate, then on-device spaced repetition — in 63 languages, local-first.</p>
+              <h3 class="font-serif text-2xl text-ink">youAI</h3>
+              <p class="mt-1.5 text-sm font-medium text-ink">A toolkit for training models — not a model itself.</p>
+              <p class="mt-2 text-sm text-soft leading-relaxed">Started as a transformer built from raw tensor math, grew into the toolkit used to load, LoRA fine-tune, align with DPO/ORPO, merge, evaluate, and serve open-source models.</p>
             </div>
             <ul class="mt-5 flex flex-wrap gap-1.5 font-mono text-[10px] text-muted">
-              <li class="pill px-2.5 py-1 rounded-full">63 languages</li>
-              <li class="pill px-2.5 py-1 rounded-full">Local-first</li>
+              <li class="pill px-2.5 py-1 rounded-full">Python</li>
+              <li class="pill px-2.5 py-1 rounded-full">PyTorch</li>
+              <li class="pill px-2.5 py-1 rounded-full">LoRA · DPO</li>
+            </ul>
+          </a>
+
+          <a href="https://github.com/alakmar344/Not-a-thing-launcher" target="_blank" rel="noopener noreferrer"
+            class="card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-2xl text-ink">Not-a-thing launcher</h3>
+              <p class="mt-1.5 text-sm font-medium text-ink">A quiet home screen for loud phones.</p>
+              <p class="mt-2 text-sm text-soft leading-relaxed">A Nothing OS–inspired Android launcher — monochrome, dot-matrix, red only when it matters — with zero-idle battery drain and instant cold starts.</p>
+            </div>
+            <ul class="mt-5 flex flex-wrap gap-1.5 font-mono text-[10px] text-muted">
+              <li class="pill px-2.5 py-1 rounded-full">Kotlin</li>
+              <li class="pill px-2.5 py-1 rounded-full">Android</li>
             </ul>
           </a>
 
           <a href="https://gati-rho.vercel.app" target="_blank" rel="noopener noreferrer"
-            class="card rounded-2xl p-6 flex flex-col justify-between">
+            class="card rounded-2xl p-6 flex flex-col justify-between sm:col-span-2">
             <div>
               <h3 class="font-serif text-2xl text-ink"><span class="text-accent">गति</span> — Gati</h3>
               <p class="mt-1.5 text-sm font-medium text-ink">Every way across the city, in one voice.</p>
-              <p class="mt-2 text-sm text-soft leading-relaxed">Challans, FASTag and licences handled by voice — just say it, in English or हिन्दी.</p>
+              <p class="mt-2 text-sm text-soft leading-relaxed max-w-2xl">Challans, FASTag and licences handled by voice — just say it, in English or हिन्दी.</p>
             </div>
             <ul class="mt-5 flex flex-wrap gap-1.5 font-mono text-[10px] text-muted">
               <li class="pill px-2.5 py-1 rounded-full">TypeScript</li>
               <li class="pill px-2.5 py-1 rounded-full">EN · HI voice</li>
-            </ul>
-          </a>
-
-          <a href="https://science-project-pi.vercel.app" target="_blank" rel="noopener noreferrer"
-            class="card rounded-2xl p-6 flex flex-col justify-between">
-            <div>
-              <h3 class="font-serif text-2xl text-ink"><span class="italic text-accent">π</span> — Pi</h3>
-              <p class="mt-1.5 text-sm font-medium text-ink">Atoms and molecules, alive in the browser.</p>
-              <p class="mt-2 text-sm text-soft leading-relaxed">Build atoms shell by shell, browse the periodic table, and spin 3D molecules at 60fps — even on low-spec laptops.</p>
-            </div>
-            <ul class="mt-5 flex flex-wrap gap-1.5 font-mono text-[10px] text-muted">
-              <li class="pill px-2.5 py-1 rounded-full">Canvas 2D</li>
-              <li class="pill px-2.5 py-1 rounded-full">60 fps</li>
-            </ul>
-          </a>
-
-          <a href="https://github.com/alakmar344/vinecraft" target="_blank" rel="noopener noreferrer"
-            class="card rounded-2xl p-6 flex flex-col justify-between">
-            <div>
-              <h3 class="font-serif text-2xl text-ink">vinecraft</h3>
-              <p class="mt-1.5 text-sm font-medium text-ink">An infinite world, in a tab.</p>
-              <p class="mt-2 text-sm text-soft leading-relaxed">A Minecraft-inspired voxel sandbox — 10 biomes, 46 blocks, caves, weather, day/night — fully offline, touch-ready.</p>
-            </div>
-            <ul class="mt-5 flex flex-wrap gap-1.5 font-mono text-[10px] text-muted">
-              <li class="pill px-2.5 py-1 rounded-full">Three.js</li>
-              <li class="pill px-2.5 py-1 rounded-full">Offline</li>
             </ul>
           </a>
 
@@ -397,14 +404,15 @@
         <div class="reveal mb-8">
           <p class="font-mono text-xs uppercase tracking-[0.14em] text-muted">Writing</p>
           <h2 class="mt-2 font-serif text-4xl sm:text-5xl text-ink">Books</h2>
+          <span class="rule-gold mt-4"></span>
         </div>
 
         <div class="reveal grid grid-cols-1 sm:grid-cols-2 gap-5">
           <a href="https://www.amazon.com/dp/B0GX2N6WTT" target="_blank" rel="noopener noreferrer"
             class="group card rounded-2xl p-6 flex items-center gap-5">
-            <span class="shrink-0 w-3 h-20 rounded-full" style="background: linear-gradient(180deg, #7f1e30, #4b101b);" aria-hidden="true"></span>
+            <span class="shrink-0 w-3 h-20 rounded-full" style="background: linear-gradient(180deg, var(--accent), var(--ink));" aria-hidden="true"></span>
             <div>
-              <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Vol. I</p>
+              <p class="font-mono text-[11px] uppercase tracking-widest text-gold">Vol. I</p>
               <h3 class="font-serif text-2xl text-ink mt-1">The AI Mastery Handbook</h3>
               <p class="mt-1.5 text-sm text-soft">How the machines think — and how to talk to them.</p>
               <span class="mt-3 inline-flex items-center gap-1.5 font-mono text-xs text-ink group-hover:text-accent transition">Amazon ↗</span>
@@ -413,9 +421,9 @@
 
           <a href="https://www.amazon.com/dp/B0GY1F3573" target="_blank" rel="noopener noreferrer"
             class="group card rounded-2xl p-6 flex items-center gap-5">
-            <span class="shrink-0 w-3 h-20 rounded-full" style="background: linear-gradient(180deg, #3a3b45, #15151a);" aria-hidden="true"></span>
+            <span class="shrink-0 w-3 h-20 rounded-full" style="background: linear-gradient(180deg, var(--gold), var(--ink));" aria-hidden="true"></span>
             <div>
-              <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Vol. II</p>
+              <p class="font-mono text-[11px] uppercase tracking-widest text-gold">Vol. II</p>
               <h3 class="font-serif text-2xl text-ink mt-1">30 Days Mastering Claude Code</h3>
               <p class="mt-1.5 text-sm text-soft">Thirty days inside agentic development.</p>
               <span class="mt-3 inline-flex items-center gap-1.5 font-mono text-xs text-ink group-hover:text-accent transition">Amazon ↗</span>
@@ -429,7 +437,8 @@
     <section id="contact" class="px-5 sm:px-6 py-20 sm:py-28 border-t border-line">
       <div class="max-w-5xl mx-auto text-center">
         <p class="reveal font-mono text-xs uppercase tracking-[0.14em] text-muted">Contact</p>
-        <h2 class="reveal mt-3 font-serif text-4xl sm:text-6xl leading-tight tracking-tight text-ink">
+        <span class="reveal rule-gold mt-4 mx-auto"></span>
+        <h2 class="reveal mt-5 font-serif text-4xl sm:text-6xl leading-tight tracking-tight text-ink">
           Let's build<br /><em class="italic text-accent font-normal">something with soul.</em>
         </h2>
         <p class="reveal mt-5 text-base sm:text-lg text-soft max-w-xl mx-auto">
@@ -486,7 +495,7 @@
         iconMoon.classList.toggle('hidden', isNight);
         iconSun.classList.toggle('hidden', !isNight);
         var metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) metaTheme.setAttribute('content', isNight ? '#100f13' : '#f7f3ea');
+        if (metaTheme) metaTheme.setAttribute('content', isNight ? '#0d0c10' : '#f7f3ea');
       }
       syncThemeIcons();
 

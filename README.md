@@ -19,14 +19,15 @@ A single-page, self-contained portfolio: one flagship model, a short shelf of th
 
 ## Projects on the shelf
 
-1. **youAI-2B** — a transformer built from raw tensor math, grown into an LLM training toolkit.
-2. **breeze-framework** — a one-file, zero-dependency reactive web framework.
-3. **RealLearn AI** — adaptive learning with a quiz gate and spaced repetition, in 63 languages.
-4. **गति — Gati** — bilingual (EN/HI) voice assistant for Indian vehicle services.
-5. **π — Pi** — an interactive atoms-and-molecules museum, 60fps, no WebGL.
-6. **vinecraft** — an offline voxel sandbox in the browser.
+Five, in this order on the page:
 
-Older or superseded projects are left on GitHub rather than kept on the front page.
+1. **RealLearn AI** — adaptive learning with a quiz gate and spaced repetition, in 63 languages.
+2. **breeze-framework** — a one-file, zero-dependency reactive web framework.
+3. **youAI** — a toolkit for training models, not a model itself: load, LoRA fine-tune, align with DPO/ORPO, merge, evaluate, and serve open-source models.
+4. **Not-a-thing launcher** — a Nothing OS–inspired Android launcher, monochrome and zero-idle.
+5. **गति — Gati** — bilingual (EN/HI) voice assistant for Indian vehicle services.
+
+Everything else is left on GitHub rather than kept on the front page.
 
 ## Public accounts
 
