@@ -2,7 +2,7 @@
 
 > AI engineer and full-stack developer, shipping in public.
 
-A single-page, self-contained portfolio: one flagship model, a short shelf of the best shipped work, two books, and zero data retention. No build step — open `index.html` directly, or serve it statically.
+A single-page, self-contained portfolio: one flagship model, a short shelf of the best shipped work, and zero data retention. No build step — open `index.html` directly, or serve it statically.
 
 ## What's here
 
@@ -10,12 +10,13 @@ A single-page, self-contained portfolio: one flagship model, a short shelf of th
 
 ## The flagship model
 
-**Solace-2B** — a commercial-safe, long-context conversational companion.
+**Solace-2.5-2B** — a commercial-safe conversational companion, post-trained from Qwen3.5-2B.
 
-- **Base:** `Qwen/Qwen3.5-2B` → `Qwen3_5ForCausalLM`, 1.88B parameters, ~3.76 GB in bfloat16.
-- **Training:** three stages on a single Colab Tesla T4 — commercial SFT, anti-cold/anti-bug DPO (100% preference accuracy), long-context polish (24,576-token rolling memory, 262,144 native context).
-- **Licensing:** Apache-2.0 weights, trained only on Apache-2.0 / MIT / CC-BY-4.0 data.
-- **Links:** [Hugging Face weights](https://huggingface.co/proman007/Solace-2B) · [GitHub code & docs](https://github.com/alakmar344/Solace-2B)
+- **Base:** `Qwen/Qwen3.5-2B`, 1.88B parameters, 3.76 GB in bfloat16 (also ships as GGUF: Q4_K_M, Q5_K_M, Q8_0).
+- **Training:** three stages on a single Colab Tesla T4 — empathetic SFT, contrastive DPO (with NLL regularization), long-context & identity training.
+- **Results:** 24/24 on a behavioral & safety suite (up from 17/24 in the prior release), empathetic-dialogue perplexity down 19.4% (18.79 → 15.15).
+- **Licensing:** Apache-2.0 weights, trained only on commercial-permissive (MIT / Apache-2.0 / CC-BY-4.0) data.
+- **Links:** [Hugging Face weights](https://huggingface.co/proman007/Solace-2.5-2B) · [GitHub code & docs](https://github.com/alakmar344/Solace-2.5-2B)
 
 ## Projects on the shelf
 
