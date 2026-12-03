@@ -6,7 +6,7 @@ A single-page, self-contained portfolio: one flagship model, a short shelf of th
 
 ## What's here
 
-- **`index.html`** — the entire site. Tailwind (CDN) for layout, a few lines of vanilla JS for the theme toggle, mobile menu, and scroll-reveal. No frameworks, no tracking, no analytics.
+- **`index.html`** — the entire site. Self-contained HTML with layered custom CSS (glacial light & night modes with ice blue, acid yellow, and plant mint accents) and vanilla JS for theme overriding, accessible tabs, copy buttons, mobile drawer, and scroll-reveal. No frameworks, no build step, no tracking, no analytics.
 
 ## The flagship model
 
