@@ -10,13 +10,13 @@ A single-page, self-contained portfolio: one flagship model, a short shelf of th
 
 ## The flagship model
 
-**Solace-2.5-2B** — a commercial-safe conversational companion, post-trained from Qwen3.5-2B.
+**Solace-3-2B** — a commercial-safe, empathetic conversational companion, expanded from `openbmb/MiniCPM5-2B`.
 
-- **Base:** `Qwen/Qwen3.5-2B`, 1.88B parameters, 3.76 GB in bfloat16 (also ships as GGUF: Q4_K_M, Q5_K_M, Q8_0).
-- **Training:** three stages on a single Colab Tesla T4 — empathetic SFT, contrastive DPO (with NLL regularization), long-context & identity training.
-- **Results:** 24/24 on a behavioral & safety suite (up from 17/24 in the prior release), empathetic-dialogue perplexity down 19.4% (18.79 → 15.15).
+- **Base:** `openbmb/MiniCPM5-2B`, expanded 42→43 layers via Deep Layer-43 Residual-Identity Expansion, 2.56B parameters, 5.12 GB in bfloat16 (also ships as GGUF: Q4_K_M, Q5_K_M, Q8_0).
+- **Training:** three anti-forgetting stages — SFT, Batched DPO + NLL Replay, Long-Context Harmonization.
+- **Results:** 40/40 on an expanded behavioral stress suite (up from 33/40 in the prior release), 18/18 on the identity matrix across full/short/empty system prompts, EQ-Bench 47.32, GSM8K accuracy up to 73.3% (from 46.7%).
 - **Licensing:** Apache-2.0 weights, trained only on commercial-permissive (MIT / Apache-2.0 / CC-BY-4.0) data.
-- **Links:** [Hugging Face weights](https://huggingface.co/proman007/Solace-2.5-2B) · [GitHub code & docs](https://github.com/alakmar344/Solace-2.5-2B)
+- **Links:** [Hugging Face weights](https://huggingface.co/proman007/Solace-3-2B) · [GitHub code & docs](https://github.com/alakmar344/Solace-3-2B)
 
 ## Projects on the shelf
 

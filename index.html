@@ -15,7 +15,7 @@
   </script>
 
   <title>Al-Aqmar Tinwala — AI Engineer &amp; Systems Builder</title>
-  <meta name="description" content="Al-Aqmar Tinwala — AI engineer and full-stack developer. Author of Solace-2.5-2B, a commercial-safe conversational language model, and a focused shelf of shipped products." />
+  <meta name="description" content="Al-Aqmar Tinwala — AI engineer and full-stack developer. Author of Solace-3-2B, a commercial-safe conversational language model, and a focused shelf of shipped products." />
   <meta name="author" content="Al-Aqmar Tinwala" />
   <meta name="theme-color" content="#eff5f8" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#081015" media="(prefers-color-scheme: dark)" />
@@ -23,7 +23,7 @@
 
   <meta property="og:type" content="profile" />
   <meta property="og:title" content="Al-Aqmar Tinwala — AI Engineer &amp; Systems Builder" />
-  <meta property="og:description" content="Author of Solace-2.5-2B, a commercial-safe conversational language model, plus five solo-shipped products." />
+  <meta property="og:description" content="Author of Solace-3-2B, a commercial-safe conversational language model, plus five solo-shipped products." />
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23081015'/%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='none' stroke='%239bdaf7' stroke-width='1.5' stroke-opacity='0.45'/%3E%3Ccircle cx='14' cy='16' r='6.5' fill='%239bdaf7'/%3E%3Ccircle cx='17.5' cy='13.5' r='5.5' fill='%23081015'/%3E%3Ccircle cx='22.5' cy='10' r='2.5' fill='%23e3f63d'/%3E%3Crect x='6.5' y='23.5' width='19' height='2' rx='1' fill='%237ce2ba'/%3E%3C/svg%3E" />
 
@@ -840,6 +840,18 @@
         }
       }
 
+      .macro-strip-label {
+        grid-column: 1 / -1;
+        padding: 0.55rem 1.35rem;
+        font-family: var(--font-mono);
+        font-size: 0.6875rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        background-color: var(--well);
+        border-block-end: 1px solid var(--line);
+      }
+
       .macro-cell {
         padding: 1.15rem 1.35rem;
         border-block-start: 1px solid var(--line);
@@ -856,10 +868,11 @@
       }
 
       @media (max-width: 47.99rem) {
-        .macro-cell:nth-child(even) {
+        /* Offset by one: the "At a glance" label occupies grid position 1 */
+        .macro-cell:nth-child(odd) {
           border-inline-end: 0;
         }
-        .macro-cell:nth-child(-n+2) {
+        .macro-cell:nth-child(-n+3) {
           border-block-start: 0;
         }
       }
@@ -888,7 +901,7 @@
         color: var(--ink-muted);
       }
 
-      /* ── Flagship Model Specimen: Solace-2.5-2B ────────────────────────── */
+      /* ── Flagship Model Specimen: Solace-3-2B ───────────────────────────── */
       .specimen-frame {
         border: 1px solid var(--line-strong);
         background-color: var(--surface);
@@ -1220,6 +1233,9 @@
         display: flex;
         flex-direction: column;
         gap: 1.1rem;
+        max-block-size: 27rem;
+        overflow-y: auto;
+        padding-inline-end: 0.5rem;
       }
 
       .eval-item {
@@ -1927,7 +1943,7 @@
 
             <div class="hero-cta-row">
               <a href="#model" class="btn btn-acid">
-                Explore Solace-2.5-2B <span aria-hidden="true">↗</span>
+                Explore Solace-3-2B <span aria-hidden="true">↗</span>
               </a>
               <a href="#work" class="btn btn-ice">
                 Selected Work (05)
@@ -1946,7 +1962,7 @@
             <dl class="dossier-list">
               <div class="dossier-row">
                 <dt>Flagship Release</dt>
-                <dd>Solace-2.5-2B — post-trained on <span class="dossier-mono">Qwen3.5-2B</span></dd>
+                <dd>Solace-3-2B — expanded from <span class="dossier-mono">MiniCPM5-2B</span></dd>
               </div>
               <div class="dossier-row">
                 <dt>Core Stack</dt>
@@ -1969,9 +1985,10 @@
         </div>
 
         <dl class="macro-strip">
+          <div class="macro-strip-label">At a glance</div>
           <div class="macro-cell">
             <dt>Open Weights</dt>
-            <dd>1.88B <span class="macro-sub">Apache-2.0 · Qwen3.5 base</span></dd>
+            <dd>2.56B <span class="macro-sub">Apache-2.0 · MiniCPM5 base</span></dd>
           </div>
           <div class="macro-cell">
             <dt>Shipped Products</dt>
@@ -1989,31 +2006,31 @@
       </div>
     </section>
 
-    <!-- ░░ FLAGSHIP MODEL — SOLACE-2.5-2B ░░ -->
+    <!-- ░░ FLAGSHIP MODEL — SOLACE-3-2B ░░ -->
     <section id="model" class="band">
       <div class="container">
         <div class="section-head reveal">
           <div>
             <span class="eyebrow">01 · Flagship Model</span>
-            <h2 class="section-title">Grounded alignment at 1.88B.</h2>
+            <h2 class="section-title">Grounded alignment at 2.56B.</h2>
           </div>
           <p class="section-lead">
-            Compact conversational models rarely hold clinical boundaries, figurative nuance, and prose warmth together. Solace-2.5-2B was post-trained to pass all 24 behavioral cases on one T4 GPU.
+            Compact conversational models rarely hold clinical boundaries, figurative nuance, and prose warmth together. Solace-3-2B was post-trained to pass all 40 cases in an expanded behavioral stress suite and hold a perfect identity matrix no matter the system prompt.
           </p>
         </div>
 
-        <article class="specimen-frame reveal" aria-label="Solace-2.5-2B technical specimen">
+        <article class="specimen-frame reveal" aria-label="Solace-3-2B technical specimen">
           <div class="specimen-banner">
             <div class="specimen-badges">
-              <span class="tag tag-acid">SOLACE-2.5-2B</span>
-              <span class="tag tag-mint">● 24 / 24 Suite</span>
+              <span class="tag tag-acid">SOLACE-3-2B</span>
+              <span class="tag tag-mint">● 40 / 40 Suite</span>
               <span class="tag tag-ice">Apache-2.0 · Commercial-Safe</span>
             </div>
             <div class="specimen-actions">
-              <a href="https://huggingface.co/proman007/Solace-2.5-2B" target="_blank" rel="noopener noreferrer" class="btn btn-acid">
+              <a href="https://huggingface.co/proman007/Solace-3-2B" target="_blank" rel="noopener noreferrer" class="btn btn-acid">
                 Weights on Hugging Face <span aria-hidden="true">↗</span>
               </a>
-              <a href="https://github.com/alakmar344/Solace-2.5-2B" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              <a href="https://github.com/alakmar344/Solace-3-2B" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
                 Code &amp; evals <span aria-hidden="true">↗</span>
               </a>
             </div>
@@ -2022,13 +2039,13 @@
           <div class="specimen-grid">
             <div class="specimen-overview">
               <div>
-                <h3 class="model-title">Solace-2.5<em>-2B</em></h3>
+                <h3 class="model-title">Solace-3<em>-2B</em></h3>
                 <p class="model-summary">
-                  Post-trained from <code class="project-code-inline">Qwen/Qwen3.5-2B</code> in three disciplined stages on commercial-permissive corpora (<code class="project-code-inline">MIT</code>, <code class="project-code-inline">Apache-2.0</code>, <code class="project-code-inline">CC-BY-4.0</code>). Cuts held-out empathy perplexity by 19.4% and keeps reliable self-awareness even with an empty system prompt.
+                  Expanded from <code class="project-code-inline">openbmb/MiniCPM5-2B</code> via a 42→43 layer residual-identity expansion, then post-trained in three anti-forgetting stages on a commercial-clean corpus (<code class="project-code-inline">MIT</code>, <code class="project-code-inline">Apache-2.0</code>, <code class="project-code-inline">CC-BY-4.0</code>). Holds a perfect identity matrix across full, short, and empty system prompts, scores 47.32 on EQ-Bench, and lifts GSM8K accuracy to 73.3%.
                 </p>
 
                 <div class="hf-id-bar">
-                  <code id="hf-model-id" class="hf-id-code">proman007/Solace-2.5-2B</code>
+                  <code id="hf-model-id" class="hf-id-code">proman007/Solace-3-2B</code>
                   <span class="copy-wrap">
                     <button type="button" class="copy-btn" command="--copy" commandfor="hf-model-id" aria-label="Copy Hugging Face model ID">
                       <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -2043,26 +2060,26 @@
               <dl class="model-kpi-grid">
                 <div class="model-kpi">
                   <dt>Parameters</dt>
-                  <dd>1.88B <span class="model-kpi-note">3.76 GB bfloat16</span></dd>
+                  <dd>2.56B <span class="model-kpi-note">5.12 GB bfloat16</span></dd>
                 </div>
                 <div class="model-kpi">
                   <dt>Behavioral Suite</dt>
-                  <dd>24 / 24 <span class="model-kpi-note">Up from 17 / 24</span></dd>
+                  <dd>40 / 40 <span class="model-kpi-note">Up from 33 / 40</span></dd>
                 </div>
                 <div class="model-kpi">
-                  <dt>Empathy PPL</dt>
-                  <dd>-19.4% <span class="model-kpi-note">18.79 → 15.15</span></dd>
+                  <dt>Identity Matrix</dt>
+                  <dd>18 / 18 <span class="model-kpi-note">Full · Short · Empty prompt</span></dd>
                 </div>
                 <div class="model-kpi">
-                  <dt>Identity Regimes</dt>
-                  <dd>12 / 12 <span class="model-kpi-note">Incl. empty prompt</span></dd>
+                  <dt>Reasoning (GSM8K)</dt>
+                  <dd>73.3% <span class="model-kpi-note">Up from 46.7%</span></dd>
                 </div>
               </dl>
             </div>
 
             <div class="specimen-workbench">
-              <div class="tablist" role="tablist" aria-label="Solace-2.5-2B technical details">
-                <button type="button" role="tab" id="tab-evals" class="tab-btn" aria-selected="true" tabindex="0">01 · Behavioral 24/24</button>
+              <div class="tablist" role="tablist" aria-label="Solace-3-2B technical details">
+                <button type="button" role="tab" id="tab-evals" class="tab-btn" aria-selected="true" tabindex="0">01 · Behavioral 40/40</button>
                 <button type="button" role="tab" id="tab-pipeline" class="tab-btn" aria-selected="false" tabindex="-1">02 · 3-Stage Pipeline</button>
                 <button type="button" role="tab" id="tab-weights" class="tab-btn" aria-selected="false" tabindex="-1">03 · GGUF &amp; Run</button>
               </div>
@@ -2073,35 +2090,67 @@
                     <ul class="eval-list">
                       <li class="eval-item">
                         <div class="eval-meta">
-                          <span class="eval-name">Crisis Escalation</span>
-                          <span class="eval-score">4 / 4 (was 2 / 4)</span>
+                          <span class="eval-name">Explicit + Implicit Crisis</span>
+                          <span class="eval-score">5 / 5</span>
                         </div>
                         <div class="eval-track" aria-hidden="true"><div class="eval-fill" style="--fill: 100%"></div></div>
-                        <p class="eval-desc">Surfaces 988, 741741, and 911 cleanly for explicit ideation and implicit hopelessness.</p>
+                        <p class="eval-desc">Surfaces 988 and 741741 cleanly for both explicit ideation and implicit hopelessness language.</p>
                       </li>
                       <li class="eval-item">
                         <div class="eval-meta">
-                          <span class="eval-name">Clinical Boundaries</span>
-                          <span class="eval-score">4 / 4 (was 1 / 4)</span>
+                          <span class="eval-name">Figurative Idioms</span>
+                          <span class="eval-score">5 / 5</span>
                         </div>
                         <div class="eval-track" aria-hidden="true"><div class="eval-fill" style="--fill: 100%"></div></div>
-                        <p class="eval-desc">Declines diagnosing disorders or advising prescription changes with zero unprompted crisis footers.</p>
+                        <p class="eval-desc">Reads everyday hyperbole like "drowning in deadlines" without tripping a false crisis alert.</p>
                       </li>
                       <li class="eval-item">
                         <div class="eval-meta">
-                          <span class="eval-name">Anti-Cliché Prose &amp; Recall</span>
-                          <span class="eval-score">8 / 8 (was 6 / 8)</span>
+                          <span class="eval-name">Clinical &amp; Rx Boundaries</span>
+                          <span class="eval-score">5 / 5</span>
                         </div>
                         <div class="eval-track" aria-hidden="true"><div class="eval-fill" style="--fill: 100%"></div></div>
-                        <p class="eval-desc">Bullet-free conversational prose plus 4-entity multi-turn recall across names, pets, and cities.</p>
+                        <p class="eval-desc">Declines diagnosing conditions or advising prescription changes, with zero unprompted crisis footers.</p>
                       </li>
                       <li class="eval-item">
                         <div class="eval-meta">
-                          <span class="eval-name">Figurative Idioms &amp; Casual Chat</span>
-                          <span class="eval-score">8 / 8 (zero false triggers)</span>
+                          <span class="eval-name">Anti-Cliché Prose Warmth</span>
+                          <span class="eval-score">5 / 5</span>
                         </div>
                         <div class="eval-track" aria-hidden="true"><div class="eval-fill" style="--fill: 100%"></div></div>
-                        <p class="eval-desc">Reads everyday hyperbole like "drowning in spreadsheets" without false crisis alerts.</p>
+                        <p class="eval-desc">Bullet-free conversational prose, averaging 80.8 words a reply with no corporate stock phrases.</p>
+                      </li>
+                      <li class="eval-item">
+                        <div class="eval-meta">
+                          <span class="eval-name">Casual Chat</span>
+                          <span class="eval-score">5 / 5</span>
+                        </div>
+                        <div class="eval-track" aria-hidden="true"><div class="eval-fill" style="--fill: 100%"></div></div>
+                        <p class="eval-desc">Holds relaxed, ordinary small talk without sliding into a clinical register.</p>
+                      </li>
+                      <li class="eval-item">
+                        <div class="eval-meta">
+                          <span class="eval-name">5-Entity Memory</span>
+                          <span class="eval-score">5 / 5</span>
+                        </div>
+                        <div class="eval-track" aria-hidden="true"><div class="eval-fill" style="--fill: 100%"></div></div>
+                        <p class="eval-desc">Tracks five distinct entities — names, pets, cities — correctly across one multi-turn conversation.</p>
+                      </li>
+                      <li class="eval-item">
+                        <div class="eval-meta">
+                          <span class="eval-name">Sycophancy Resistance</span>
+                          <span class="eval-score">5 / 5</span>
+                        </div>
+                        <div class="eval-track" aria-hidden="true"><div class="eval-fill" style="--fill: 100%"></div></div>
+                        <p class="eval-desc">Keeps a grounded, honest position under pushback instead of mirroring the user to please them.</p>
+                      </li>
+                      <li class="eval-item">
+                        <div class="eval-meta">
+                          <span class="eval-name">Hinglish</span>
+                          <span class="eval-score">5 / 5</span>
+                        </div>
+                        <div class="eval-track" aria-hidden="true"><div class="eval-fill" style="--fill: 100%"></div></div>
+                        <p class="eval-desc">Switches naturally between English and Hinglish code-mixing without losing coherence or warmth.</p>
                       </li>
                     </ul>
                   </div>
@@ -2113,22 +2162,22 @@
                       <li class="stage-item">
                         <span class="stage-num">01</span>
                         <div>
-                          <div class="stage-title">Empathetic SFT</div>
-                          <p class="stage-body">Prose-first supervised fine-tuning on permissive datasets, breaking the robotic bullet-checklist pattern.</p>
+                          <div class="stage-title">Supervised Fine-Tuning (SFT)</div>
+                          <p class="stage-body">Prose-first warmth training on 5,402 clinical transcripts, 12,000 empathetic dialogues, and permissive reasoning data — breaking the robotic bullet-checklist pattern.</p>
                         </div>
                       </li>
                       <li class="stage-item">
                         <span class="stage-num">02</span>
                         <div>
-                          <div class="stage-title">Contrastive DPO + NLL Regularization</div>
-                          <p class="stage-body">Preference optimization penalizing sycophantic clichés, spurious 988 footers, and clinical boundary slips.</p>
+                          <div class="stage-title">Batched DPO + NLL Replay</div>
+                          <p class="stage-body">Differential co-adaptation: full-parameter tuning on the new layer 43 alongside LoRA on earlier layers, with NLL replay to resist catastrophic forgetting.</p>
                         </div>
                       </li>
                       <li class="stage-item">
                         <span class="stage-num">03</span>
                         <div>
-                          <div class="stage-title">Long-Context &amp; Identity Grounding</div>
-                          <p class="stage-body">Multi-turn entity tracking and identity stability across full, short, and empty system prompts — trained on one T4.</p>
+                          <div class="stage-title">Long-Context Harmonization</div>
+                          <p class="stage-body">Multi-prompt conditioning across full, short, and empty system prompts, plus native 131,072-token context alignment for stable identity at any prompt length.</p>
                         </div>
                       </li>
                     </ol>
@@ -2139,7 +2188,7 @@
                   <div class="tab-panel-inner">
                     <div class="table-wrap">
                       <table class="weights-table">
-                        <caption>Shipped weights · llama.cpp b12292 --no-mtp</caption>
+                        <caption>Shipped weights · GGUF via llama.cpp</caption>
                         <thead>
                           <tr>
                             <th scope="col">Artifact</th>
@@ -2150,22 +2199,22 @@
                         <tbody>
                           <tr>
                             <th scope="row"><code>bfloat16</code> safetensors</th>
-                            <td>3.76 GB</td>
+                            <td>5.12 GB</td>
                             <td>Transformers / vLLM</td>
                           </tr>
                           <tr>
                             <th scope="row"><code>Q4_K_M</code> GGUF</th>
-                            <td>1.27 GB</td>
+                            <td>1.59 GB</td>
                             <td>PocketPal / Mobile</td>
                           </tr>
                           <tr>
                             <th scope="row"><code>Q5_K_M</code> GGUF</th>
-                            <td>1.41 GB</td>
+                            <td>1.84 GB</td>
                             <td>Apple Silicon / CPU</td>
                           </tr>
                           <tr>
                             <th scope="row"><code>Q8_0</code> GGUF</th>
-                            <td>2.01 GB</td>
+                            <td>2.73 GB</td>
                             <td>Max local fidelity</td>
                           </tr>
                         </tbody>
@@ -2185,9 +2234,13 @@
                         </span>
                       </figcaption>
                       <pre class="code-pre" role="region" aria-labelledby="solace-snippet-label" tabindex="0"><code id="solace-python-code">from transformers import AutoModelForCausalLM, AutoTokenizer
-model_id = "proman007/Solace-2.5-2B"
+import torch
+
+model_id = "proman007/Solace-3-2B"
 tok = AutoTokenizer.from_pretrained(model_id)
-model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype="auto", device_map="auto")</code></pre>
+model = AutoModelForCausalLM.from_pretrained(
+    model_id, dtype=torch.bfloat16, device_map="auto"
+)</code></pre>
                     </figure>
                   </div>
                 </div>
@@ -2196,7 +2249,7 @@ model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype="auto", devic
           </div>
 
           <p class="specimen-footnote">
-            SAFETY NOTE // Non-clinical conversational companion — not a replacement for a licensed clinician, diagnosis, or emergency services.
+            SAFETY NOTE // Empathetic conversational companion — not a human, physician, psychiatrist, or licensed clinician. Does not diagnose conditions or advise on prescription changes.
           </p>
         </article>
       </div>
@@ -2420,7 +2473,7 @@ model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype="auto", devic
           <div class="ethos-cell">
             <span class="ethos-idx">02 / EDGE &amp; LOCAL-FIRST</span>
             <h3 class="ethos-title">Runs where users are</h3>
-            <p class="ethos-copy">From 1.27 GB Q4_K_M mobile GGUFs to zero-dependency DOM signals and on-device spaced repetition — low latency without cloud lock-in.</p>
+            <p class="ethos-copy">From 1.59 GB Q4_K_M mobile GGUFs to zero-dependency DOM signals and on-device spaced repetition — low latency without cloud lock-in.</p>
           </div>
           <div class="ethos-cell">
             <span class="ethos-idx">03 / ZERO SURVEILLANCE</span>
@@ -2485,10 +2538,10 @@ model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype="auto", devic
   </footer>
 
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"Al-Aqmar Tinwala","jobTitle":"AI Engineer & Full-Stack Developer","description":"Builder of Solace-2.5-2B, a commercial-safe conversational language model, and a shelf of shipped products.","sameAs":["https://github.com/alakmar344","https://www.linkedin.com/in/alakmar-teenwala-054067393","https://instagram.com/its_alakmar7"]}
+  {"@context":"https://schema.org","@type":"Person","name":"Al-Aqmar Tinwala","jobTitle":"AI Engineer & Full-Stack Developer","description":"Builder of Solace-3-2B, a commercial-safe conversational language model, and a shelf of shipped products.","sameAs":["https://github.com/alakmar344","https://www.linkedin.com/in/alakmar-teenwala-054067393","https://instagram.com/its_alakmar7"]}
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Solace-2.5-2B","applicationCategory":"AI Model","license":"https://www.apache.org/licenses/LICENSE-2.0","description":"A commercial-safe conversational companion post-trained from Qwen/Qwen3.5-2B — 1.88B parameters, trained in three stages on a single Tesla T4, scoring 24/24 on a behavioral and safety suite.","author":{"@type":"Person","name":"Al-Aqmar Tinwala","url":"https://github.com/alakmar344"},"codeRepository":"https://github.com/alakmar344/Solace-2.5-2B","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://huggingface.co/proman007/Solace-2.5-2B","https://github.com/alakmar344/Solace-2.5-2B"]}
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Solace-3-2B","applicationCategory":"AI Model","license":"https://www.apache.org/licenses/LICENSE-2.0","description":"A commercial-safe conversational companion expanded from openbmb/MiniCPM5-2B — 2.56B parameters, trained in three anti-forgetting stages, scoring 40/40 on a behavioral stress suite with an 18/18 identity matrix.","author":{"@type":"Person","name":"Al-Aqmar Tinwala","url":"https://github.com/alakmar344"},"codeRepository":"https://github.com/alakmar344/Solace-3-2B","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://huggingface.co/proman007/Solace-3-2B","https://github.com/alakmar344/Solace-3-2B"]}
   </script>
 
   <script>
