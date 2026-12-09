@@ -359,6 +359,24 @@
     }
 
     @layer components {
+      /* ── Reading Progress ─────────────────────────────────────────────── */
+      .scroll-progress {
+        position: fixed;
+        inset-block-start: 0;
+        inset-inline: 0;
+        block-size: 2px;
+        z-index: 60;
+        background-color: transparent;
+        pointer-events: none;
+      }
+
+      .scroll-progress-bar {
+        block-size: 100%;
+        inline-size: 0%;
+        background: linear-gradient(90deg, var(--ice-ink), var(--mint-ink) 60%, var(--acid-fill));
+        transition: inline-size 0.12s linear;
+      }
+
       /* ── Masthead ──────────────────────────────────────────────────────── */
       .site-header {
         position: sticky;
@@ -389,6 +407,13 @@
         inline-size: 1.75rem;
         block-size: 1.75rem;
         flex: none;
+        transition: transform 0.3s ease;
+      }
+
+      @media (hover: hover) {
+        .brand:hover .brand-mark {
+          transform: rotate(-12deg) scale(1.08);
+        }
       }
 
       .brand-name {
@@ -427,6 +452,7 @@
       }
 
       .nav-link {
+        position: relative;
         display: inline-flex;
         align-items: center;
         gap: 0.4rem;
@@ -448,6 +474,25 @@
 
       .nav-num {
         color: var(--ink-muted);
+        transition: color 0.18s ease;
+      }
+
+      /* Scrollspy: current section in view, set via JS */
+      .nav-link[aria-current="location"] {
+        color: var(--ink);
+        background-color: var(--ice-wash);
+      }
+
+      .nav-link[aria-current="location"] .nav-num {
+        color: var(--mint-ink);
+      }
+
+      .nav-link[aria-current="location"]::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0.65rem;
+        inset-block-end: 0.22rem;
+        border-block-end: 2px solid var(--mint-ink);
       }
 
       .header-actions {
@@ -469,12 +514,21 @@
         background-color: var(--surface);
         color: var(--ink);
         cursor: pointer;
-        transition: background-color 0.18s ease, border-color 0.18s ease;
+        transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
       }
 
       .icon-btn:hover {
         background-color: var(--ice-wash);
         border-color: var(--ice-ink);
+      }
+
+      @media (hover: hover) {
+        .icon-btn:hover {
+          transform: translateY(-1px);
+        }
+      }
+      .icon-btn:active {
+        transform: translateY(0);
       }
 
       .theme-label {
@@ -542,6 +596,12 @@
         background-color: var(--ice-wash);
       }
 
+      .mobile-nav-link[aria-current="location"] {
+        background-color: var(--mint-wash);
+        border-color: var(--mint-ink);
+        color: var(--mint-ink);
+      }
+
       @media (pointer: coarse) {
         .icon-btn, .btn, .copy-btn, .tab-btn {
           min-block-size: 2.75rem;
@@ -549,6 +609,10 @@
       }
 
       /* ── Shared Typography & Eyebrows ──────────────────────────────────── */
+      .stat-num {
+        font-variant-numeric: tabular-nums;
+      }
+
       .eyebrow {
         display: inline-flex;
         align-items: center;
@@ -561,6 +625,7 @@
       }
 
       .status-dot {
+        position: relative;
         inline-size: 0.5rem;
         block-size: 0.5rem;
         border-radius: 50%;
@@ -600,7 +665,16 @@
         text-decoration: none;
         border: 1px solid transparent;
         cursor: pointer;
-        transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+        transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+      }
+
+      @media (hover: hover) {
+        .btn:hover {
+          transform: translateY(-1px);
+        }
+      }
+      .btn:active {
+        transform: translateY(0);
       }
 
       .btn-acid {
@@ -899,6 +973,32 @@
         font-family: var(--font-mono);
         font-size: 0.6875rem;
         color: var(--ink-muted);
+      }
+
+      /* ── Scroll Cue (fills the hero's trailing whitespace with intent) ──── */
+      .scroll-cue {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-block-start: clamp(2rem, 5vw, 3.25rem);
+        padding-block: 0.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        text-decoration: none;
+        transition: color 0.18s ease, gap 0.18s ease;
+      }
+
+      .scroll-cue:hover {
+        color: var(--ink);
+        gap: 0.7rem;
+      }
+
+      .scroll-cue-arrow {
+        display: inline-flex;
       }
 
       /* ── Flagship Model Specimen: Solace-3-2B ───────────────────────────── */
@@ -1850,14 +1950,63 @@
             animation-timeline: view();
           }
         }
+
+        /* Breathing "available" status ring */
+        @keyframes status-pulse {
+          0% {
+            transform: scale(0.9);
+            opacity: 0.85;
+          }
+          80%, 100% {
+            transform: scale(2.3);
+            opacity: 0;
+          }
+        }
+
+        .status-dot::after {
+          content: "";
+          position: absolute;
+          inset: -3px;
+          border-radius: 50%;
+          border: 1px solid var(--mint-ink);
+          animation: status-pulse 2.4s ease-out infinite;
+        }
+
+        /* Hero scroll cue: a little nudge downward, never aggressive */
+        @keyframes scroll-cue-bounce {
+          0%, 100% {
+            transform: translateY(0);
+          }
+          50% {
+            transform: translateY(4px);
+          }
+        }
+
+        .scroll-cue-arrow {
+          animation: scroll-cue-bounce 1.8s ease-in-out infinite;
+        }
+
+        /* Behavioral-suite bars grow into place once scrolled into view */
+        :root.js-enhanced .eval-fill {
+          inline-size: 0%;
+          transition: inline-size 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        :root.js-enhanced .eval-track.is-visible .eval-fill {
+          inline-size: var(--fill, 100%);
+        }
       }
 
       @media (forced-colors: active) {
         .btn-acid, .tag-acid, .tag-mint, .archive-bar-handle {
           border: 1px solid ButtonText;
         }
-        .tab-btn[aria-selected="true"]::after {
+        .tab-btn[aria-selected="true"]::after,
+        .nav-link[aria-current="location"]::after {
           border-block-end-color: Highlight;
+        }
+        .mobile-nav-link[aria-current="location"] {
+          border-color: Highlight;
         }
       }
     }
@@ -1865,6 +2014,7 @@
 </head>
 
 <body>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scroll-progress-bar"></div></div>
   <a href="#main-heading" class="skip-link visually-hidden">Skip to content</a>
 
   <!-- ░░ MASTHEAD ░░ -->
@@ -1988,21 +2138,28 @@
           <div class="macro-strip-label">At a glance</div>
           <div class="macro-cell">
             <dt>Open Weights</dt>
-            <dd>2.56B <span class="macro-sub">Apache-2.0 · MiniCPM5 base</span></dd>
+            <dd><span class="stat-num" data-count-to="2.56" data-decimals="2" data-suffix="B">2.56B</span> <span class="macro-sub">Apache-2.0 · MiniCPM5 base</span></dd>
           </div>
           <div class="macro-cell">
             <dt>Shipped Products</dt>
-            <dd>05 <span class="macro-sub">Built &amp; shipped solo</span></dd>
+            <dd><span class="stat-num" data-count-to="5" data-pad="2">05</span> <span class="macro-sub">Built &amp; shipped solo</span></dd>
           </div>
           <div class="macro-cell">
             <dt>Language Reach</dt>
-            <dd>63 <span class="macro-sub">RealLearn AI · Gati EN/HI</span></dd>
+            <dd><span class="stat-num" data-count-to="63">63</span> <span class="macro-sub">RealLearn AI · Gati EN/HI</span></dd>
           </div>
           <div class="macro-cell">
             <dt>Trackers Shipped</dt>
-            <dd>0 <span class="macro-sub">Zero cookies or analytics</span></dd>
+            <dd><span class="stat-num" data-count-to="0">0</span> <span class="macro-sub">Zero cookies or analytics</span></dd>
           </div>
         </dl>
+
+        <a href="#model" class="scroll-cue reveal">
+          <span>Scroll to explore</span>
+          <span class="scroll-cue-arrow" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7" /></svg>
+          </span>
+        </a>
       </div>
     </section>
 
@@ -2060,19 +2217,19 @@
               <dl class="model-kpi-grid">
                 <div class="model-kpi">
                   <dt>Parameters</dt>
-                  <dd>2.56B <span class="model-kpi-note">5.12 GB bfloat16</span></dd>
+                  <dd><span class="stat-num" data-count-to="2.56" data-decimals="2" data-suffix="B">2.56B</span> <span class="model-kpi-note">5.12 GB bfloat16</span></dd>
                 </div>
                 <div class="model-kpi">
                   <dt>Behavioral Suite</dt>
-                  <dd>40 / 40 <span class="model-kpi-note">Up from 33 / 40</span></dd>
+                  <dd><span class="stat-num" data-count-to="40" data-suffix=" / 40">40 / 40</span> <span class="model-kpi-note">Up from 33 / 40</span></dd>
                 </div>
                 <div class="model-kpi">
                   <dt>Identity Matrix</dt>
-                  <dd>18 / 18 <span class="model-kpi-note">Full · Short · Empty prompt</span></dd>
+                  <dd><span class="stat-num" data-count-to="18" data-suffix=" / 18">18 / 18</span> <span class="model-kpi-note">Full · Short · Empty prompt</span></dd>
                 </div>
                 <div class="model-kpi">
                   <dt>Reasoning (GSM8K)</dt>
-                  <dd>73.3% <span class="model-kpi-note">Up from 46.7%</span></dd>
+                  <dd><span class="stat-num" data-count-to="73.3" data-decimals="1" data-suffix="%">73.3%</span> <span class="model-kpi-note">Up from 46.7%</span></dd>
                 </div>
               </dl>
             </div>
@@ -2734,6 +2891,118 @@ model = AutoModelForCausalLM.from_pretrained(
           handleCopy(btn, target);
         });
       }
+
+      // 5. Progressive-enhancement gate: only collapse/animate elements that
+      // a later observer will actually reveal again (keeps no-JS + old browsers safe).
+      var reduceMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+      var prefersReducedMotion = !!(reduceMotionQuery && reduceMotionQuery.matches);
+      var canObserve = 'IntersectionObserver' in window;
+      if (canObserve) {
+        rootEl.classList.add('js-enhanced');
+      }
+
+      // 6. Reading-progress bar: fills as the page scrolls
+      var progressBar = document.getElementById('scroll-progress-bar');
+      if (progressBar) {
+        var updateScrollProgress = function () {
+          var scrollTop = rootEl.scrollTop || document.body.scrollTop;
+          var docHeight = rootEl.scrollHeight - rootEl.clientHeight;
+          var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          progressBar.style.inlineSize = pct + '%';
+        };
+        var progressTicking = false;
+        window.addEventListener('scroll', function () {
+          if (progressTicking) return;
+          progressTicking = true;
+          requestAnimationFrame(function () {
+            updateScrollProgress();
+            progressTicking = false;
+          });
+        }, { passive: true });
+        updateScrollProgress();
+      }
+
+      // 7. Scrollspy: mark the nav link for whichever section is in view
+      var trackedSections = Array.from(document.querySelectorAll('main section[id]'));
+      var navLinks = Array.from(document.querySelectorAll('.nav-link, .mobile-nav-link'));
+      if (canObserve && trackedSections.length && navLinks.length) {
+        var setActiveSection = function (id) {
+          navLinks.forEach(function (link) {
+            if (link.getAttribute('href') === '#' + id) {
+              link.setAttribute('aria-current', 'location');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+        };
+        var sectionObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) setActiveSection(entry.target.id);
+          });
+        }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+        trackedSections.forEach(function (section) { sectionObserver.observe(section); });
+      }
+
+      // 8. Count-up stats: small, satisfying motion drawing the eye to the numbers
+      // that matter. Degrades to the plain static value with no JS or reduced motion.
+      function formatStat(value, decimals, pad, suffix) {
+        var out = decimals > 0 ? value.toFixed(decimals) : String(Math.round(value));
+        while (pad > 0 && out.length < pad) out = '0' + out;
+        return out + suffix;
+      }
+
+      function animateStat(el) {
+        var target = parseFloat(el.getAttribute('data-count-to'));
+        if (!isFinite(target)) return;
+        var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+        var pad = parseInt(el.getAttribute('data-pad') || '0', 10);
+        var suffix = el.getAttribute('data-suffix') || '';
+        var duration = 1100;
+        var start = null;
+
+        function tick(now) {
+          if (start === null) start = now;
+          var progress = Math.min((now - start) / duration, 1);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = formatStat(target * eased, decimals, pad, suffix);
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      var statNodes = Array.from(document.querySelectorAll('.stat-num'));
+      if (canObserve && !prefersReducedMotion && statNodes.length) {
+        var statObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              animateStat(entry.target);
+              statObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.4 });
+        statNodes.forEach(function (node) { statObserver.observe(node); });
+      }
+
+      // 9. Behavioral-suite bars grow into place once scrolled into view
+      // (paired with the `:root.js-enhanced .eval-fill` rules in the motion layer).
+      var evalTracks = Array.from(document.querySelectorAll('.eval-track'));
+      if (canObserve && evalTracks.length) {
+        var evalObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              evalObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.4 });
+        evalTracks.forEach(function (track) { evalObserver.observe(track); });
+      }
+
+      // 10. A small hello for anyone peeking at devtools
+      try {
+        console.log('%cAl-Aqmar Tinwala', 'font: 600 16px "Inter Tight", sans-serif; color: #0d5a42;');
+        console.log('%cZero telemetry means this console is the only thing watching. The source for this page (and everything else) is at github.com/alakmar344 — say hi.', 'font: 12px "Geist Mono", monospace; color: #4b626f;');
+      } catch (e) {}
     })();
   </script>
 </body>
