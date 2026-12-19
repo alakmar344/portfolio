@@ -6,8 +6,8 @@ A single-page, self-contained portfolio: one flagship model, a short shelf of th
 
 ## What's here
 
-- **`index.html`** — the entire site. Self-contained HTML with layered custom CSS (glacial light & night modes with ice blue, acid yellow, and plant mint accents) and vanilla JS for theme overriding, accessible tabs, copy buttons, mobile drawer, and scroll-reveal. No frameworks, no build step, no tracking, no analytics.
-- **Wayfinding & motion** — a reading-progress bar and scrollspy'd nav keep the single long page orientated ("where am I"), while count-up stats, growing eval bars, and small tactile hover/press feedback make it feel alive. Everything heavier than a hover is gated behind `prefers-reduced-motion` and degrades to plain static values with no JS at all.
+- **`index.html`** — the entire site. Self-contained HTML with layered custom CSS (**2012 Craft Edition**: dual-theme *Studio Paper & Linen* / *Mountain Lion Linen & Carbon* skeuomorphic palette, brushed-metal masthead, Aqua glass scroll tube, physical Day/Night rocker switch, candy-striped progress bars, TextMate/Sublime mini IDE window, 5 inline Retina SVG product mockups, stitched plaques, airmail contact postcard, and dark-linen footer) and vanilla JS for theme overriding, accessible folder tabs + code tabs, OS X Quick-Look `<dialog>`, copy buttons, mobile drawer, odometer count-up, and scrollspy. No frameworks, no build step, no tracking, no analytics.
+- **Wayfinding & motion** — an Aqua glass-tube progress bar and scrollspy'd segmented nav keep the single long page orientated ("where am I"), while count-up odometer dials, animated candy-striped eval bars, hover gloss sweeps, and tactile button press states make it feel alive. Everything heavier than a hover is gated behind `prefers-reduced-motion` and degrades to plain static values with no JS at all.
 
 ## The flagship model
 
